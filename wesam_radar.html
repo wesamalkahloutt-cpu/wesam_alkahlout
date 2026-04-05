@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1>WESAM SOVEREIGN HUB V6.0</h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1>WESAM SOVEREIGN HUB V6.0</h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 100vh;
+                 background-color: #000000;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#ff00ff", "font": {"color": "white"}, "id": "WESAM_CORE", "label": "\ud83d\udc51 WESAM ARCHITECT", "shape": "diamond", "size": 70}, {"color": "#d4af37", "font": {"color": "white"}, "id": "TRUMP_WALLET", "label": "\ud83c\uddfa\ud83c\uddf8 TRUMP MONITOR", "shape": "star", "size": 50}, {"color": "#00ffff", "font": {"color": "white"}, "id": "WHALE_ALERT", "label": "\ud83d\udc0b WHALE TRACKER", "shape": "triangle", "size": 50}, {"color": "#00ffff", "font": {"color": "white"}, "id": "USDT", "label": "\ud83c\udfaf USDT\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "BTC", "label": "BTC\n0.4%", "shape": "dot", "size": 25}, {"color": "gold", "font": {"color": "white"}, "id": "ETH", "label": "\ud83d\udce2 ETH\nTRUMP HOLDING", "shape": "dot", "size": 60}, {"color": "#ff0000", "font": {"color": "white"}, "id": "USDC", "label": "USDC\n-0.0%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "SOL", "label": "SOL\n0.6%", "shape": "dot", "size": 25}, {"color": "#ff0000", "font": {"color": "white"}, "id": "XRP", "label": "XRP\n-0.2%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "USD1", "label": "\ud83c\udfaf USD1\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "STO", "label": "\ud83c\udfaf STO\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "BNB", "label": "BNB\n0.8%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "DOGE", "label": "DOGE\n0.4%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "QUQ", "label": "\ud83c\udfaf QUQ\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "TRX", "label": "TRX\n0.5%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "SIREN", "label": "\ud83c\udfaf SIREN\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "ADA", "label": "ADA\n1.0%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "ZEC", "label": "ZEC\n5.1%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "LTC", "label": "LTC\n0.5%", "shape": "dot", "size": 25}, {"color": "#ff0000", "font": {"color": "white"}, "id": "SUI", "label": "SUI\n-0.2%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "NEAR", "label": "\ud83c\udfaf NEAR\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "PEPE", "label": "\ud83c\udfaf PEPE\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "D", "label": "\ud83c\udfaf D\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#ff0000", "font": {"color": "white"}, "id": "XAUT", "label": "XAUT\n-0.0%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "EDGE", "label": "\ud83c\udfaf EDGE\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#ff0000", "font": {"color": "white"}, "id": "TAO", "label": "TAO\n-2.4%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "DAI", "label": "DAI\n0.0%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "RUSD", "label": "\ud83c\udfaf RUSD\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "LINK", "label": "LINK\n0.3%", "shape": "dot", "size": 25}, {"color": "#ff0000", "font": {"color": "white"}, "id": "UNI", "label": "UNI\n-1.6%", "shape": "dot", "size": 25}, {"color": "#00ff00", "font": {"color": "white"}, "id": "AVAX", "label": "AVAX\n1.1%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "TRUMP", "label": "\ud83c\udfaf TRUMP\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "ALGO", "label": "\ud83c\udfaf ALGO\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "KITE", "label": "\ud83c\udfaf KITE\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "AAVE", "label": "\ud83c\udfaf AAVE\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "ETC", "label": "\ud83c\udfaf ETC\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#ff0000", "font": {"color": "white"}, "id": "BCH", "label": "BCH\n-0.4%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "KOGE", "label": "\ud83c\udfaf KOGE\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "HYPE", "label": "HYPE\n1.1%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "SAHARA", "label": "\ud83c\udfaf SAHARA\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "BERA", "label": "\ud83c\udfaf BERA\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "SHIB", "label": "SHIB\n0.4%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "XPL", "label": "\ud83c\udfaf XPL\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "NIGHT", "label": "\ud83c\udfaf NIGHT\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "POLYX", "label": "\ud83c\udfaf POLYX\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "SUN", "label": "\ud83c\udfaf SUN\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "MON", "label": "\ud83c\udfaf MON\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "SOLV", "label": "\ud83c\udfaf SOLV\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ff00", "font": {"color": "white"}, "id": "DOT", "label": "DOT\n1.1%", "shape": "dot", "size": 25}, {"color": "#00ffff", "font": {"color": "white"}, "id": "NOM", "label": "\ud83c\udfaf NOM\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "USAD", "label": "\ud83c\udfaf USAD\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#00ffff", "font": {"color": "white"}, "id": "JCT", "label": "\ud83c\udfaf JCT\nSNIPER TARGET", "shape": "dot", "size": 65}, {"color": "#ff0000", "font": {"color": "white"}, "id": "XLM", "label": "XLM\n-0.7%", "shape": "dot", "size": 25}]);
+                  edges = new vis.DataSet([{"color": "#444", "from": "WESAM_CORE", "to": "USDT"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "USDT", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "BTC"}, {"color": "#444", "from": "WESAM_CORE", "to": "ETH"}, {"color": "gold", "from": "TRUMP_WALLET", "to": "ETH", "width": 3}, {"color": "#444", "from": "WESAM_CORE", "to": "USDC"}, {"color": "#444", "from": "WESAM_CORE", "to": "SOL"}, {"color": "#444", "from": "WESAM_CORE", "to": "XRP"}, {"color": "#444", "from": "WESAM_CORE", "to": "USD1"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "USD1", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "STO"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "STO", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "BNB"}, {"color": "#444", "from": "WESAM_CORE", "to": "DOGE"}, {"color": "#444", "from": "WESAM_CORE", "to": "QUQ"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "QUQ", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "TRX"}, {"color": "#444", "from": "WESAM_CORE", "to": "SIREN"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "SIREN", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "ADA"}, {"color": "#444", "from": "WESAM_CORE", "to": "ZEC"}, {"color": "#444", "from": "WESAM_CORE", "to": "LTC"}, {"color": "#444", "from": "WESAM_CORE", "to": "SUI"}, {"color": "#444", "from": "WESAM_CORE", "to": "NEAR"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "NEAR", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "PEPE"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "PEPE", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "D"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "D", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "XAUT"}, {"color": "#444", "from": "WESAM_CORE", "to": "EDGE"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "EDGE", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "TAO"}, {"color": "#444", "from": "WESAM_CORE", "to": "DAI"}, {"color": "#444", "from": "WESAM_CORE", "to": "RUSD"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "RUSD", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "LINK"}, {"color": "#444", "from": "WESAM_CORE", "to": "UNI"}, {"color": "#444", "from": "WESAM_CORE", "to": "AVAX"}, {"color": "#444", "from": "WESAM_CORE", "to": "TRUMP"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "TRUMP", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "ALGO"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "ALGO", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "KITE"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "KITE", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "AAVE"}, {"color": "#444", "from": "WESAM_CORE", "to": "ETC"}, {"color": "#444", "from": "WESAM_CORE", "to": "BCH"}, {"color": "#444", "from": "WESAM_CORE", "to": "KOGE"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "KOGE", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "HYPE"}, {"color": "#444", "from": "WESAM_CORE", "to": "SAHARA"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "SAHARA", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "BERA"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "BERA", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "SHIB"}, {"color": "#444", "from": "WESAM_CORE", "to": "XPL"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "XPL", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "NIGHT"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "NIGHT", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "POLYX"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "POLYX", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "SUN"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "SUN", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "MON"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "MON", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "SOLV"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "SOLV", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "DOT"}, {"color": "#444", "from": "WESAM_CORE", "to": "NOM"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "NOM", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "USAD"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "USAD", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "JCT"}, {"color": "#00ffff", "from": "WHALE_ALERT", "to": "JCT", "width": 2}, {"color": "#444", "from": "WESAM_CORE", "to": "XLM"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"forceAtlas2Based": {"gravitationalConstant": -300, "springLength": 250}, "solver": "forceAtlas2Based"}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
